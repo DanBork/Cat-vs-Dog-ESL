@@ -350,7 +350,10 @@ def main():
     print(f"FP32:         acc={val_acc_fp32:.4f}, size={size_fp32:.2f} MB")
     print(f"Pruned:       acc={val_acc_pruned:.4f}, size={size_pruned:.2f} MB")
     print(f"Pruned+INT8:  acc={val_acc_q:.4f}, size={size_q:.2f} MB")
+    torch.save(pruned_model.state_dict(), "resnet18_dogs_cats_pruned.pth")
+    torch.save(q_model.state_dict(), "resnet18_dogs_cats_pruned_quantized.pth")
 
 
 if __name__ == "__main__":
     main()
+
